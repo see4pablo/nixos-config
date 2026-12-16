@@ -23,17 +23,23 @@ in
   musnix.enable = true;
   users.users.pablo.extraGroups = [ "audio" ];
 
-  # Low-latency defaults (~5 ms at 256/48000). Apps can request less, down
-  # to min-quantum. Raise the quantum if you hear crackles (xruns).
+  # Default ~10.7 ms at 512/48000: safe on the T480's onboard codec. JACK
+  # apps (Bitwig's buffer setting) can request less, down to min-quantum.
   services.pipewire.extraConfig.pipewire."92-low-latency" = {
     "context.properties" = {
       "default.clock.rate" = 48000;
       "default.clock.allowed-rates" = [ 44100 48000 96000 ];
-      "default.clock.quantum" = 256;
-      "default.clock.min-quantum" = 64;
+      "default.clock.quantum" = 512;
+      "default.clock.min-quantum" = 128;
       "default.clock.max-quantum" = 1024;
     };
   };
+
+  # Keep the onboard codec (ALC257) awake: its 10 s power-save causes pops
+  # and resyncs when audio starts/stops.
+  boot.extraModprobeConfig = ''
+    options snd_hda_intel power_save=0 power_save_controller=N
+  '';
 
   # Make plugins installed via Nix visible under /run/current-system/sw/lib.
   environment.pathsToLink = [ "/lib/vst" "/lib/vst3" "/lib/clap" "/lib/lv2" "/lib/ladspa" ];
