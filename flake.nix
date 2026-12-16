@@ -10,6 +10,12 @@
       url = "github:tidalcycles/vim-tidal";
       flake = false;
     };
+
+    # Real-time audio tuning for music production.
+    musnix = {
+      url = "github:musnix/musnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { nixpkgs, ... }@inputs: {
