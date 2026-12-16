@@ -13,7 +13,6 @@
 
     # Development
     claude-code
-    code-cursor
 
     # Apps
     discord
