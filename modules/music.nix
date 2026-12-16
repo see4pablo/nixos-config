@@ -53,6 +53,10 @@ in
     (withPwJack supercollider-with-plugins)
     pipewire.jack # `pw-jack <app>` for any other JACK app
 
+    # MIDI and routing tools
+    alsa-utils # aconnect -l, aseqdump, amidi -l
+    qpwgraph   # patchbay for PipeWire audio/MIDI connections
+
     # Live coding
     (haskellPackages.ghcWithPackages (p: [ p.tidal ]))
 
