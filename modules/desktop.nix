@@ -19,6 +19,12 @@
     pulse.enable = true;
   };
 
+  # Bluetooth (Plasma shows its applet automatically; headsets go through PipeWire)
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
   # Printing
   services.printing.enable = true;
 

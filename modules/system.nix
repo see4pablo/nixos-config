@@ -5,9 +5,6 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
 
-  # Networking
-  networking.networkmanager.enable = true;
-
   # Time zone and locale
   time.timeZone = "America/Santiago";
 
