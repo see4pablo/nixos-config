@@ -9,6 +9,7 @@
     ripgrep
     fd
     wl-clipboard
+    protonup-qt
     steam-run
 
     # Development
