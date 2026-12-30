@@ -23,6 +23,17 @@
     configHome = "/home/pablo";
   };
 
+  # Services Dux Shell detects at runtime (see `dms doctor`). Plasma used to
+  # pull these in implicitly; with niri they must be enabled by hand.
+  services.power-profiles-daemon.enable = true; # power profile switcher
+  services.upower.enable = true; # battery level / charging state
+
+  # Backends for the file manager: gvfs gives Nautilus the trash (trash://),
+  # "Network" browsing (SMB, SFTP...) and phones over MTP; udisks2 lets it mount
+  # USB drives and other disks without root.
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
+
   environment.systemPackages = with pkgs; [
     # niri has no built-in XWayland; it starts this automatically when it is in
     # PATH. Needed for X11-only apps (Steam, many games, some Electron apps).
@@ -31,5 +42,14 @@
     # File manager. Same app the niri portal already uses as the "Open/Save"
     # dialog (programs.niri.useNautilus), so both look and behave the same.
     nautilus
+
+    # Lets Dux Shell's dynamic (matugen) colours apply to GTK3 apps too.
+    adw-gtk3
+
+    # File search from the Dux Shell launcher.
+    dux-search
+
+    # Calendar app; its events show up in the Dux Shell calendar widget.
+    dux-calendar
   ];
 }
