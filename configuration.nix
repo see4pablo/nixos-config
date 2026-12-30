@@ -6,6 +6,7 @@
     ./modules/system.nix
     ./modules/networking.nix
     ./modules/desktop.nix
+    ./modules/dux-shell.nix
     ./modules/nvidia.nix
     ./modules/gaming.nix
     ./modules/users.nix

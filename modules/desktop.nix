@@ -4,10 +4,7 @@
   # Graphics (OpenGL/Vulkan)
   hardware.graphics.enable = true;
 
-  # KDE Plasma 6 (X11 kept enabled for the X11 session)
-  services.xserver.enable = true;
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
+  # The desktop session itself (niri + Dux Shell + greeter) is in ./dux-shell.nix
 
   # Audio via PipeWire
   services.pulseaudio.enable = false;
@@ -19,7 +16,7 @@
     pulse.enable = true;
   };
 
-  # Bluetooth (Plasma shows its applet automatically; headsets go through PipeWire)
+  # Bluetooth (Dux Shell shows its own applet; headsets go through PipeWire)
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
